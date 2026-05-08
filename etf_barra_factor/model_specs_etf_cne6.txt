@@ -1,0 +1,46 @@
+# ETF Risk Model Specs — CNE6（数据约从 2023 年起）
+# 包含 CNE5 全部 + CNE6 新增字段
+
+AssignedStartingDate:20230101
+
+# ── CNE5 Style Factors ────────────────────────────────────────
+SingleFactor:SIZE
+SingleFactor:SIZENL
+SingleFactor:MOMENTUM
+SingleFactor:BETA
+SingleFactor:HBETA
+SingleFactor:PBETA
+SingleFactor:RESVOL
+SingleFactor:LIQUIDTY
+SingleFactor:BTOP
+SingleFactor:EARNYILD
+SingleFactor:GROWTH
+SingleFactor:LEVERAGE
+
+# ── CNE6 新增 Style Factors ───────────────────────────────────
+SingleFactor:ANALSENTI
+SingleFactor:DIVYILD
+SingleFactor:EARNQLTY
+SingleFactor:EARNVAR
+SingleFactor:INDMOM
+SingleFactor:INVSQLTY
+SingleFactor:LTREVRSL
+SingleFactor:MIDCAP
+SingleFactor:PROFIT
+SingleFactor:SEASON
+SingleFactor:STREVRSL
+
+# ── Factor Covariance ─────────────────────────────────────────
+FactorSampleSize:252
+FactorVolatilityHalf-life:63
+FactorCorrelationHalf-life:252
+FactorVolatilityRegimeHalf-life:42
+FactorVolatilityRegimeSampleSize:126
+FactorAdjustmentPower:0.5
+FactorAdjustmentRandomTimes:20
+
+# ── Specific Risk ─────────────────────────────────────────────
+SpecificVolatilitySampleSize:126
+SpecificVolatilityHalf-life:63
+SpecificVolatilityRegimeHalf-life:42
+SpecificVolatilityRegimeSampleSize:126

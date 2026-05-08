@@ -1,0 +1,34 @@
+# ETF Risk Model Specs — CNE5 only（数据从 2006 年起）
+# 字段名 = DataRegistry 裸字段名（与 config.json field key 一致）
+
+AssignedStartingDate:20180101
+
+# ── Style Factors（CNE5） ──────────────────────────────────────
+SingleFactor:SIZE
+SingleFactor:SIZENL
+SingleFactor:MOMENTUM
+SingleFactor:BETA
+SingleFactor:HBETA
+SingleFactor:PBETA
+SingleFactor:RESVOL
+SingleFactor:LIQUIDTY
+SingleFactor:BTOP
+SingleFactor:EARNYILD
+SingleFactor:GROWTH
+SingleFactor:LEVERAGE
+# COUNTRY 已作为 Country Factor（常数 1）内置在 buildExposure 末尾，不需要在这里列
+
+# ── Factor Covariance ─────────────────────────────────────────
+FactorSampleSize:504
+FactorVolatilityHalf-life:84
+FactorCorrelationHalf-life:504
+FactorVolatilityRegimeHalf-life:42
+FactorVolatilityRegimeSampleSize:252
+FactorAdjustmentPower:0.5
+FactorAdjustmentRandomTimes:20
+
+# ── Specific Risk ─────────────────────────────────────────────
+SpecificVolatilitySampleSize:252
+SpecificVolatilityHalf-life:84
+SpecificVolatilityRegimeHalf-life:42
+SpecificVolatilityRegimeSampleSize:252

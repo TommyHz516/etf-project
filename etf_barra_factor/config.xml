@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<ZSim>
+
+    <Macros   DATA_DIR_COMMON="/dfs/data/etf"   RAWPRICE="/data2_etf/wind/ProcessedData/rawprice/${YYYY}/price.${YYYYMMDD}" />
+
+    <Macros>
+        <Constants backdays="60" boolCheckAlphaVersion="False" boolCheckAuthorName="False" mapSide="r"
+        niodatapath="/dfs/data/etf/niocache" niomapprivate="False" nioreadonly="False"
+        refreshdays="0" workManyHHMM="0800" RAWPRICE="/data2_etf/wind/ProcessedData/rawprice/${YYYY}/price.${YYYYMMDD}"/>
+    </Macros>
+
+    <Universe path="${MODULES}/universebuilder.so" minvol="1" maxvol="1e20"
+              passrate="100" lookback="1" sticky="1" minprice="0." maxprice="10000"
+              tradingdayFile="${TRADING_DAY_PATH}" rawpricePath="${RAWPRICE}"
+              startdate="20240103" enddate="20251231" />
+
+    <Modules>
+        <KsimInclude href="./elist_simbase_ot.xml"/>
+        <KsimInclude href="./mlist_simbase_ot.xml"/>
+
+
+        <KsimInclude href="${HLIST_DIR}/olist_opib_ot.xml"/>
+        <KsimInclude href="${HLIST_DIR}/olist_oper_ot.xml"/>
+        <KsimInclude href="${HLIST_DIR}/olist_jm_ot.xml"/>
+        <!--KsimInclude href="./elist_orderbe_ot.xml"-->
+        <Module id="IntervalTick" path="${MODULES}/dnb6initick.so"
+                fieldPath="data2_etf/LargeJun/renAskBid/fields/${YYYY}/${YYYYMMDD}/"
+                intervals="data2_etf/LargeJun/renAskBid/Intervals" handler="DataRegistry"/>
+
+        <!-- ETF CNE5 Barra 因子暴露 -->
+        <Module id="ETF_CNE5_SIZE"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.SIZE/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.SIZE/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_SIZENL"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.SIZENL/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.SIZENL/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_MOMENTUM"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.MOMENTUM/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.MOMENTUM/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_BETA"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.BETA/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.BETA/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_HBETA"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.HBETA/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.HBETA/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_PBETA"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.PBETA/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.PBETA/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_RESVOL"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.RESVOL/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.RESVOL/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_LIQUIDTY"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.LIQUIDTY/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.LIQUIDTY/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_BTOP"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.BTOP/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.BTOP/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_EARNYILD"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.EARNYILD/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.EARNYILD/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_GROWTH"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.GROWTH/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.GROWTH/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_LEVERAGE"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.LEVERAGE/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.LEVERAGE/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE5_COUNTRY"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE5.COUNTRY/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE5.COUNTRY/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <!-- ETF CNE6 样式因子（CNE6_EXP_1d 加权，数据起始约 2023 年） -->
+        <Module id="ETF_CNE6_ANALSENTI"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.ANALSENTI/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.ANALSENTI/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_BETA"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.BETA/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.BETA/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_BTOP"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.BTOP/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.BTOP/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_DIVYILD"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.DIVYILD/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.DIVYILD/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_EARNQLTY"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.EARNQLTY/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.EARNQLTY/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_EARNVAR"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.EARNVAR/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.EARNVAR/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_EARNYILD"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.EARNYILD/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.EARNYILD/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_GROWTH"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.GROWTH/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.GROWTH/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_INDMOM"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.INDMOM/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.INDMOM/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_INVSQLTY"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.INVSQLTY/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.INVSQLTY/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_LEVERAGE"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.LEVERAGE/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.LEVERAGE/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_LIQUIDTY"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.LIQUIDTY/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.LIQUIDTY/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_LTREVRSL"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.LTREVRSL/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.LTREVRSL/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_MIDCAP"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.MIDCAP/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.MIDCAP/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_MOMENTUM"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.MOMENTUM/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.MOMENTUM/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_PROFIT"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.PROFIT/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.PROFIT/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_RESVOL"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.RESVOL/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.RESVOL/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_SEASON"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.SEASON/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.SEASON/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_SIZE"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.SIZE/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.SIZE/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <Module id="ETF_CNE6_STREVRSL"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/barra/ETF_CNE6.STREVRSL/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/barra/ETF_CNE6.STREVRSL/config.json"
+            niodatapath="/dfs/data/etf/barra_risk_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+
+        <!-- ETF Risk Model 离线计算，不在 KSim 里跑 -->
+        <!-- 输出 CSV 后用下面的 dmgrcommon 模块注册 -->
+        <!--
+        <Module id="ETF_FactorReturn"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/risk_model/FactorReturn/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/risk_model/FactorReturn/config.json"
+            niodatapath="/dfs/data/etf/risk_model_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+        <Module id="ETF_SpecReturn"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/risk_model/SpecReturn/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/risk_model/SpecReturn/config.json"
+            niodatapath="/dfs/data/etf/risk_model_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+        <Module id="ETF_SpecRisk"
+            path="${MODULES}/dmgrcommon.so"
+            dataPath="/dfs/data/etf/risk_model/SpecRisk/${YYYY}/${YYYYMMDD}.csv"
+            fieldPath="/dfs/data/etf/risk_model/SpecRisk/config.json"
+            niodatapath="/dfs/data/etf/risk_model_cache" mapSide="w" niomapprivate="false" handler="DataRegistry" refreshdays="0"/>
+        -->
+
+        <Module id="StatsInterval" path="${MODULES}/statsinterval.so" handler="StatsRegistry" />
+        <Module id="StatsInterval" path="${MODULES}/statsinterval.so" handler="StatsRegistry" />
+        <Module id="StatsInterval" path="${MODULES}/statsinterval.so" handler="StatsRegistry" />
+        <Module id="AlphaOpTopAna" path="${MODULES}/alphaoptopana.so" handler="AlphaOpHandler"/>
+        <Module id="StatsImperf" path="${MODULES}/statsimperf_ksim.so" handler="StatsRegistry" />
+        <Module id="AlphaComboIg" path="${MODULES}/alphacomboing.so" handler="AlphaCombineHandler"/>
+        <Module id="AlphaFaNode" path="./alpha_fnode.py" handler="AlphaHandler"/>
+    </Modules>
+
+    <Portfolio bookSize="2e6" moduleId="PortfoliosBar" id="MyPort" kmin="240" homecurrency="CNY" combinationId="AlphaComboIg" printStats="false">
+        <Stats moduleId="StatsEvery" wappin="true" nIntDelay="1" nInSecond="5" showAlpha="false" showCombo="false" isEachIC="false" isPnlEvery="false" price_style="online" isRaise="false" isTrade1="True"/>
+
+        <Alpha moduleId="AlphaFaNode" id="test_t0" universeId="ETFT0" weight="1.0" workManyHHH="0000" kmin="240">
+            <Operations>
+                <Operation moduleId="AlphaOpLimits"/>
+                <Operation moduleId="AlphaOpWinsorize"/>
+                <Operation moduleId="AlphaOpNormalize"/>
+                <Operation moduleId="AlphaOpPower" exp="1"/>
+            </Operations>
+        </Alpha>
+
+        <Alpha moduleId="AlphaFaNode" id="test_t1" universeId="ETFT1" weight="1.0" workManyHHH="0000" kmin="240">
+            <Operations>
+                <Operation moduleId="AlphaOpLimits"/>
+                <Operation moduleId="AlphaOpWinsorize"/>
+                <Operation moduleId="AlphaOpNormalize"/>
+                <Operation moduleId="AlphaOpPower" exp="1"/>
+            </Operations>
+        </Alpha>
+
+        <Alpha moduleId="AlphaFaNode" id="test_t1_top" universeId="ETFTOP" weight="1.0" workManyHHH="0000" kmin="240">
+            <Operations>
+                <Operation moduleId="AlphaOpLimits"/>
+                <Operation moduleId="AlphaOpWinsorize"/>
+                <Operation moduleId="AlphaOpNormalize"/>
+                <Operation moduleId="AlphaOpPower" exp="1"/>
+            </Operations>
+        </Alpha>
+    </Portfolio>
+
+</ZSim>
